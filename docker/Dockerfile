@@ -9,8 +9,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN a2enmod rewrite
 
-RUN pecl install xdebug \
-    && docker-php-ext-enable xdebug
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+RUN install-php-extensions xdebug
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
