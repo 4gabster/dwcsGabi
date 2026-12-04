@@ -1,17 +1,20 @@
 <?php
-require_once 'db_connection.php';
 session_start();
-
+require_once 'db_connection.php';
 
 if (!isset($_SESSION['usuario']) && isset($_COOKIE['remember_token'])) {
-    $tokenHash = hash('sha256', $_COOKIE['remember_token']);
+    $token =  $_COOKIE['remember_token'];
 
-    $token_usuario = buscarToken($tokenHash);
+    $token_usuario = buscarToken($token);
 
-    session_regenerate_id();
-    
+    var_dump($token_usuario . "hola");
+    echo "hola";
     if ($token_usuario) {
+        session_regenerate_id(true);
         $_SESSION['usuario'] = $token_usuario;
+    }
+    else {
+        setcookie("remember_token", "", time() - 3600, "/", "", false, true);
     }
 }
 

@@ -7,7 +7,13 @@ if (isset($_SESSION['usuario'])) {
     exit();
 }
 
-loginUsuarios();
+if (isset( $_POST['nic']) && isset($_POST['password'])) {
+    $nic = trim(htmlspecialchars($_POST['nic']));
+    $password = trim($_POST['password']);
+    $recordar = isset($_POST['recordar']);
+    loginUsuarios($nic, $password, $recordar);
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="es">

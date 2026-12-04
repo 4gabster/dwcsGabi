@@ -1,7 +1,7 @@
 <?php
 require "db_connection.php";
-// require "auth.php";
-session_start();
+require "auth.php";
+var_dump($_COOKIE['remember_token'])
 ?>
 <!DOCTYPE html>
 <html lang="en">

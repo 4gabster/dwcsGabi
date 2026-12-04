@@ -2,7 +2,17 @@
 require "db_connection.php";
 
 $pdo = conectarBD();
-rexistrarUsuarios();
+
+
+if (isset($_POST['nombreUser']) && isset($_POST['apel1']) && isset($_POST['apel1']) && isset($_POST['email']) && isset($_POST['password'])) {
+    $nombre = trim($_POST['nombreUser']);
+    $apel1 = trim($_POST['apel1']);
+    $apel2 = !empty($_POST['apel2']) ? trim($_POST['apel2']) : null;
+    $email = trim($_POST['email']);
+    $password = $_POST['password'] ?? '';
+
+    rexistrarUsuarios($nombre, $apel1, $apel2, $email, $password);
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -155,7 +165,7 @@ rexistrarUsuarios();
             <button type="submit" class="btn-submit">Registrar Usuario</button>
         </form>
 
-       
+
         <div class="form-footer">
             <p><a href="index.php">Volver a Inicio</a></p>
         </div>
